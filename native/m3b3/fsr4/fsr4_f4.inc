@@ -2285,6 +2285,41 @@ static void f4_log_profile(const char *when, uint32_t lw, uint32_t lh, uint32_t 
 static uint64_t g_f4j_need_all = 0;
 /* F4m: FSR4's reservation with its 1440p-output pairs only (f4_defer) - what it keeps beside a frame generator */
 static uint64_t g_f4m_need_1440 = 0;
+
+static void f4_kernel_free(uint64_t *big, uint64_t *sum)
+{
+    *big = *sum = 0;
+    if (!sceKernelAvailableDirectMemorySize)
+        return;
+    const int64_t total = sceKernelGetDirectMemorySize();
+    int64_t at = 0;
+    size_t z = 0;
+    if (sceKernelAvailableDirectMemorySize(0, total, 0x200000, &at, &z) == 0)
+        *big = z;
+    int blocks = 0;
+    int64_t from = 0;
+    while (blocks < 128 && from < total)
+    {
+        int64_t a2 = 0;
+        size_t z2 = 0;
+        if (sceKernelAvailableDirectMemorySize(from, total, 0x4000, &a2, &z2) != 0 || z2 == 0 || a2 < from)
+            break;
+        *sum += z2;
+        blocks++;
+        from = a2 + (int64_t)z2;
+    }
+}
+static void f4fg_free(uint64_t *big, uint64_t *sum)
+{
+    uint64_t room = 0;
+    if (f4_pool_room(&room))
+    {
+        *big = *sum = room;
+        return;
+    }
+    f4_kernel_free(big, sum);
+}
+
 #if G6_FSR4_FG
 /* F4s (fsr4_f4s.inc, included after this file): FSR3 beside FSR4, dry, and the FG block's timestamps */
 static void f4s_start(void);   /* module start, after Frame gen READY: the switches and the crash guard */
@@ -2324,45 +2359,6 @@ static bool g_f4fg_pool_kept = false;   /* F4n: MOTION failed and left resources
 static uint64_t g_f4n_img2 = 0;         /* F4n: two RGBA16F 3840x2160 images as the driver sizes and places them */
 #define F4N_NO_YIELD_FLAG "/data/ps5-fg-f4n-no-yield" /* F4n off: Frame gen keeps the 4K pairs out, as F4m */
 
-/* the kernel's free direct memory: the largest block (2 MiB aligned) and the free blocks summed walking up from 0 (a
- * lower bound, as f4_mem_report says). What the GAME has: the gfx-up fuse's baseline reads this one */
-static void f4_kernel_free(uint64_t *big, uint64_t *sum)
-{
-    *big = *sum = 0;
-    if (!sceKernelAvailableDirectMemorySize)
-        return;
-    const int64_t total = sceKernelGetDirectMemorySize();
-    int64_t at = 0;
-    size_t z = 0;
-    if (sceKernelAvailableDirectMemorySize(0, total, 0x200000, &at, &z) == 0)
-        *big = z;
-    int blocks = 0;
-    int64_t from = 0;
-    while (blocks < 128 && from < total)
-    {
-        int64_t a2 = 0;
-        size_t z2 = 0;
-        if (sceKernelAvailableDirectMemorySize(from, total, 0x4000, &a2, &z2) != 0 || z2 == 0 || a2 < from)
-            break;
-        *sum += z2;
-        blocks++;
-        from = a2 + (int64_t)z2;
-    }
-}
-/* the room for this module's own Vulkan memory, which every FSR4 / Frame gen / capture check sizes against: the kernel's
- * free memory on a base PS5 (f4_kernel_free), the device-memory pool's room where the driver has one (a Pro,
- * f4_pool_room - one bump run, so the largest block is the room itself). The rules on top (F4FG_HEADROOM's 80 MiB
- * kept, f5_pick.h's tiers) are unchanged; on a Pro the 80 MiB stay in the pool for the driver's later blocks. */
-static void f4fg_free(uint64_t *big, uint64_t *sum)
-{
-    uint64_t room = 0;
-    if (f4_pool_room(&room))
-    {
-        *big = *sum = room;
-        return;
-    }
-    f4_kernel_free(big, sum);
-}
 static uint64_t f4fg_align(uint64_t v, uint64_t a)
 {
     return a > 1u ? (v + a - 1u) / a * a : v;

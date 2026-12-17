@@ -34,6 +34,7 @@
 #endif
 #define G6_HAS_MENU 1 /* lsfg_test.cpp: give the menu its memory at bring-up */
 #if G6_FSR4_F4
+#define MENU_UPS_LIVE(u) menu_is_taa_like(u)
 static volatile uint32_t g_f4k_req = 0, g_f4k_req_fg = 0, g_f4k_last_seq = 0;
 static volatile uint32_t g_f4r_kit_req = 0;
 static char g_f4k_last[3][160] = {"", "", ""};
