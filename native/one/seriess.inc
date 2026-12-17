@@ -86,13 +86,13 @@ static int ss_wanted(int model, int *level, int *allow, int *page) {
     return r;
 }
 /* cave.inc: place the key's net? */
-static int ss_keyx_wanted(int model) {
+__attribute__((unused)) static int ss_keyx_wanted(int model) {
     struct ss_want w;
     return ss_wanted_ex(model, &w) && w.keyx;
 }
 
 /* said once a launch, with the other switches (patches.inc) */
-static void ss_say_switches(int model) {
+__attribute__((unused)) static void ss_say_switches(int model) {
     int level, allow, page;
     if (gp_on("seriess-off"))
         out("game patches: \"" SS_NAME "\" off (/data/ps5-fg-patch-seriess-off)\n");
@@ -593,7 +593,7 @@ static int ss_keytest_wanted(void) {
     return stat("/data/ps5-fg-test-preset-key-s", &st) == 0;
 }
 
-static void ss_keytest_apply(pid_t pid, uintptr_t base, int model) {
+__attribute__((unused)) static void ss_keytest_apply(pid_t pid, uintptr_t base, int model) {
     if (model != GP_MODEL_BASE) {
         out("game patches: TEST preset key: SKIPPED - a base PS5 only\n");
         return;
