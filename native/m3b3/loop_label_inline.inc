@@ -688,6 +688,13 @@ static volatile bool g_space_off = false;
 
 #include "hitch.inc" /* the hitch recorder (V0.10 TEST 5b): ps5-fg-hitches.txt while the sampler below runs */
 #if G6_FSR4_F4
+static bool g_fg_nomotion = false;
+static volatile bool g_f5d_on = false;
+static struct { volatile uint32_t n; } g_f5d = {2};
+static struct { volatile bool on; } g_f5h = {false};
+#if !G6_FSR4_FG
+static volatile int g_f4s_eng = 0;
+#endif
 static char g_cap_f4k_dir[80] = "";
 static volatile int g_f4v_pin = -1;
 static uint64_t g_f4v_skips = 0;
@@ -706,6 +713,7 @@ static bool f4v_staged(void);
 #include "f5_pick.h"
 static void f4_poll(void);
 static void f4_tick(void);
+static uint32_t f5_gens_cap(void);
 static void f4k_poll(void);
 static void f4k_tick(void);
 static void f4v_poll(void);
@@ -1587,14 +1595,6 @@ static bool submit_gate_wait(VkCommandBuffer cmd, uint64_t seq)
     return true;
 }
 
-#if G6_FSR4_F4
-#include "fsr4_f4.inc"
-#include "fsr4_f4k.inc"
-#include "fsr4_f4s.inc"
-#include "fsr4_rstat.inc"
-#include "fsr4_f4v.inc"
-#endif
-
 /* ---- the chain INSIDE THE GAME'S COMMAND STREAM (2026-11-28, HANDOFF item 42) ----
  * worker (frame_worker): when frame k is published it records k's chain and has the driver turn it into an inline
  *         block (ps5vk_ps5_build_inline: wait for "frame k copied", the chain, ps5vk's end packets writing the chain
@@ -1612,6 +1612,13 @@ static bool submit_gate_wait(VkCommandBuffer cmd, uint64_t seq)
 extern "C" uint32_t ps5vk_ps5_build_inline(VkCommandBuffer cmd, uint32_t *dst, uint32_t max_words,
                                             const void *wait_address, uint32_t wait_value, uint32_t *marker,
                                             uint32_t marker_value); /* patch_driver_ps5inline.py */
+#if G6_FSR4_F4
+#include "fsr4_f4.inc"
+#include "fsr4_f4k.inc"
+#include "fsr4_f4s.inc"
+#include "fsr4_rstat.inc"
+#include "fsr4_f4v.inc"
+#endif
 #if G6_MVFG
 /* the early snapshot's block for `frame` (mvfg.inc), built by the worker right after the chain of frame - 2: one
  * dispatch, no wait, its own marker */
