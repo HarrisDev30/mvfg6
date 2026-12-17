@@ -689,6 +689,21 @@ static volatile bool g_space_off = false;
 #include "hitch.inc" /* the hitch recorder (V0.10 TEST 5b): ps5-fg-hitches.txt while the sampler below runs */
 #if G6_FSR4_F4
 static char g_cap_f4k_dir[80] = "";
+static volatile int g_f4v_pin = -1;
+static uint64_t g_f4v_skips = 0;
+struct f4v_ctx
+{
+    uint64_t seq;
+    uint8_t kind, gidx, gens, rsrc;
+};
+static f4v_ctx g_f4v_ctx = {};
+static uint8_t g_f4v_rsrc = 0;
+static uint64_t g_f4v_pres_max = 0;
+static void f4v_on_show(uint32_t b, uint32_t layers);
+static bool f4v_busy(void);
+static bool f4v_staged(void);
+#include "f4v_pick.h"
+#include "f5_pick.h"
 static void f4_poll(void);
 static void f4_tick(void);
 static void f4k_poll(void);
