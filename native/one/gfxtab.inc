@@ -16,6 +16,7 @@ static int gt_wanted(void) {
     struct stat st;
     return stat("/data/ps5-fg/switches/patch-gfxtab", &st) == 0;
 }
+static uint32_t g_gx_dva = 0, g_gx_dlen = 0;
 
 /* a test's descriptor: /data/ps5-fg/gfxtab-desc.txt, up to four hex numbers - page, id, title, pane; 0 or missing keeps
  * ours. For finding what a page needs: an existing tab's four words through this copy show the copy itself works. */
@@ -178,11 +179,14 @@ static void gt_apply(pid_t pid, uintptr_t base) {
             back ? " - put back as it was" : ", and putting it back FAILED - close the game");
         return;
     }
-    if (dva)
+    if (dva) {
+        g_gx_dva = dva;
+        g_gx_dlen = dlen;
         out("game patches: Graphics settings tab: applied (code at %#x..%#x, %u labels of text at %#x..%#x, %u rows "
             "without a title of their own named) - the game's Settings menu opens on an MVFG tab, its Graphics page, "
             "before Control scheme\n", g_gt_va, g_gt_va + GT_LEN, (unsigned)GX_NTEXT, dva, dva + dlen,
             titles ? (unsigned)GX_NTITLE : 0u);
+    }
     else
         out("game patches: Graphics settings tab: applied WITHOUT its text (code at %#x..%#x) - the game's Settings menu "
             "opens on a tab with no title, its rows have no names\n", g_gt_va, g_gt_va + GT_LEN);
