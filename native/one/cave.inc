@@ -18,6 +18,7 @@ static struct cl_piece g_cl[3];
 static uint32_t g_gt_va;
 #include "seriess_build.h"
 static uint32_t g_ss_va;
+static uint32_t g_ssk_va = 0;
 
 /* 1 = every piece has a place in this game process (computed once a pid); 0 = no room, or the code is not readable
  * yet (then not remembered: asked again at the next try) */

@@ -246,10 +246,10 @@ static uint32_t ss_table_place(pid_t pid, uintptr_t base, uint32_t tab_len) {
     if (rd(pid, base + GX_LO, area, sizeof(area)) != 0)
         return 0;
     int nt = up_written_ranges(va, len, CL_MAX_EXTRA, GX_LO, GX_HI);
-    nt += up_psp_padding_ranges(va + nt, len + nt, CL_MAX_EXTRA, GX_LO, GX_HI, 0);
+    nt += up_psp_padding_ranges(va + nt, len + nt, CL_MAX_EXTRA, GX_LO, GX_HI);
     if (g_gx_dva) /* the tab's text ends in zeros, which gx_find takes for free (N2) */
         va[nt] = g_gx_dva, len[nt] = g_gx_dlen, nt++;
-    else if (gt_in_place(pid, base)) {
+    else if (gt_wanted()) {
         /* written by an earlier send: where is not known here. The text starts GX_ALIGN-aligned with its count (not
          * zero) after GX_MARGIN zeros (gx_find), so every such start keeps the text's length clear after it */
         uint32_t q;
