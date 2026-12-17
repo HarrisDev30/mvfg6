@@ -33,6 +33,11 @@
 #include "gamegfx_file.h"
 #endif
 #define G6_HAS_MENU 1 /* lsfg_test.cpp: give the menu its memory at bring-up */
+#if G6_FSR4_F4
+static volatile uint32_t g_f4k_req = 0, g_f4k_req_fg = 0, g_f4k_last_seq = 0;
+static volatile uint32_t g_f4r_kit_req = 0;
+static char g_f4k_last[3][160] = {"", "", ""};
+#endif
 
 #define MENU_PAD_GOT (GAME_BASE + 0xa3ea780ull) /* scePadReadState */
 #define MB_OPTIONS 0x8u

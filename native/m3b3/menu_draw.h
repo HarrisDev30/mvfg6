@@ -301,6 +301,8 @@ static const char *const MD_PROGFX_TAA_HELP[2] = {
     "The Pro’s own graphics settings (ray-traced shadows)\nwith GAME TAA: heavier, may dip below 40. Next launch."};
 /* the Render resolution row's values, the highest first: the row starts at the one the game launched with */
 static const char *const MD_RENDER_VALS[3] = {"1440P", "1080P", "720P"};
+static const char *const MD_MODE_FG_NAMES[6] = {"40 LOCK 120HZ", "UNLOCK FG 120HZ", "30→60", "UNLOCK 60HZ", "OFF (30)", "OTHER"};
+static const char *const MD_F5_MODE_NAME = "40→120";
 /* the help of the rows whose values differ most: one a value */
 static const char *const MD_MODE_HELP[6] = {
     "40 real fps, 2 generated after each: 120 Hz output.\nA 120 Hz screen. Applies at once.",
