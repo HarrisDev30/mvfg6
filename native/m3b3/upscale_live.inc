@@ -908,18 +908,6 @@ static bool ul_fxo_restore_safe(const char *why)
     return true;
 }
 
-static bool ul_same_size_reset(const char *why, bool say)
-{
-    if (!__atomic_load_n(&g_ul_ready, __ATOMIC_ACQUIRE) || !__atomic_load_n(&g_ul_on, __ATOMIC_ACQUIRE) ||
-        g_ul_req_open || g_ul_mode != g_ul_applied || g_ul_removing || __atomic_load_n(&g_ul_stuck, __ATOMIC_ACQUIRE))
-    {
-        if (say)
-            flog(UL_LOG, "upscale: F4r: same-size reset not asked (%s)\n", why);
-        return false;
-    }
-    return ul_request_reset(why, say);
-}
-
 /* a reset is asked for (ul_request_reset): false = not yet (the game's memory goes back at a frame's end first) */
 static bool ul_fxo_reset_ok(void) { return ul_fxo_restore_safe("a reset is requested"); }
 
