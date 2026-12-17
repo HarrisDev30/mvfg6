@@ -1612,13 +1612,6 @@ static bool submit_gate_wait(VkCommandBuffer cmd, uint64_t seq)
 extern "C" uint32_t ps5vk_ps5_build_inline(VkCommandBuffer cmd, uint32_t *dst, uint32_t max_words,
                                             const void *wait_address, uint32_t wait_value, uint32_t *marker,
                                             uint32_t marker_value); /* patch_driver_ps5inline.py */
-#if G6_FSR4_F4
-#include "fsr4_f4.inc"
-#include "fsr4_f4k.inc"
-#include "fsr4_f4s.inc"
-#include "fsr4_rstat.inc"
-#include "fsr4_f4v.inc"
-#endif
 #if G6_MVFG
 /* the early snapshot's block for `frame` (mvfg.inc), built by the worker right after the chain of frame - 2: one
  * dispatch, no wait, its own marker */
@@ -1713,6 +1706,14 @@ static volatile uint32_t *g_chain_marker = nullptr; /* GPU-written: the last cha
 static uint64_t g_inline_calls = 0, g_inline_misses = 0, g_inline_bad = 0, g_build_fails = 0, g_inline_words = 0;
 static uint64_t g_marker_timeouts = 0, g_marker_wait_ns = 0;
 static int64_t g_nop_delta = 0; /* what sceAgcCbNop moved the write pointer by, the first time */
+
+#if G6_FSR4_F4
+#include "fsr4_f4.inc"
+#include "fsr4_f4k.inc"
+#include "fsr4_f4s.inc"
+#include "fsr4_rstat.inc"
+#include "fsr4_f4v.inc"
+#endif
 
 static void raise_copy_flag(uint64_t seq)
 {
