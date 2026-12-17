@@ -1278,7 +1278,7 @@ static void gfxtab_sync_poll(void)
     if (!gfxtab_readable(GAME_BASE + SS_SLOT_MGR, 8))
         return;
     const uint64_t mgr = *(const volatile uint64_t *)(uintptr_t)(GAME_BASE + SS_SLOT_MGR);
-    if (!mgr || !gfxtab_readable(mgr + SS_OFF_LO, SS_OFF_HI + 1u - SS_OFF_LO))
+    if (!mgr || !gfxtab_readable(mgr + 0x808u + SS_OFF_LO, SS_OFF_HI + 1u - SS_OFF_LO))
         return;
     if (!gfxtab_readable(GAME_BASE + SS3_OLD, SS3_NROWS * 4u))
         return;
