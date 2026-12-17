@@ -694,6 +694,7 @@ static struct { volatile uint32_t n; } g_f5d = {2};
 static struct { volatile bool on; } g_f5h = {false};
 #if !G6_FSR4_FG
 static volatile int g_f4s_eng = 0;
+static struct { bool on, asked; } g_f4s_fz = {false, false};
 #endif
 static char g_cap_f4k_dir[80] = "";
 static volatile int g_f4v_pin = -1;
