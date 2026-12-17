@@ -221,6 +221,11 @@ static void post_cleanup_resources(VkDevice device, VmaAllocator allocator)
 static void post_rcas_init(VkDevice device, VmaAllocator allocator)
 {
     const char *const L = "/data/ps5-fg/logs/ps5-worker.txt";
+    if (G6_FSR4_F4)
+    {
+        flog(L, "post: FSR4 build - Sharpness runs inside the FSR4 block (f4_rcas.comp), not here\n");
+        return;
+    }
     if (!g_backend)
     {
         flog(L, "post: needs g_backend\n");

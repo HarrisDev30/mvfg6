@@ -4228,6 +4228,30 @@ static void f4_defer(VkDevice device, VmaAllocator allocator, uint32_t qf)
         }
         need += margin;
         need = (need + 0x1fffffull) & ~0x1fffffull;
+#if !G6_FSR4_FG
+        {
+            uint64_t fbig = 0, fsum = 0;
+            f4fg_free(&fbig, &fsum);
+            const uint64_t keep = 96ull << 20; /* leave room for game + 32 MiB shader compiler stack */
+            if (fbig > keep && need > fbig - keep)
+            {
+                uint64_t trimmed = 0;
+                for (int v = 0; v < F4_NVAR; v++)
+                    if (!g_f4.left_out[v] && f4_var_tab[v].oh == 2160u && f4_var_tab[v].family == 1)
+                        g_f4.left_out[v] = true;
+                for (int v = 0; v < F4_NVAR; v++)
+                    if (!g_f4.left_out[v] && one[v] > trimmed)
+                        trimmed = one[v];
+                trimmed = (trimmed + margin + 0x1fffffull) & ~0x1fffffull;
+                if (trimmed > 0 && trimmed < need)
+                {
+                    F4L("reservation: %.1f MiB leaves < 96 MiB (free %.1f MiB) -> 4K FSR4 FULL pairs left out, %.1f MiB\n",
+                        (double)need / 1048576.0, (double)fbig / 1048576.0, (double)trimmed / 1048576.0);
+                    need = trimmed;
+                }
+            }
+        }
+#endif
         g_f4j_need_all = (need_all + margin + 0x1fffffull) & ~0x1fffffull;
         g_f4m_need_1440 = (need_1440 + margin + 0x1fffffull) & ~0x1fffffull;
 #if G6_FSR4_FG
