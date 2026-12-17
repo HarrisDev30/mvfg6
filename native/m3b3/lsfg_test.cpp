@@ -2292,9 +2292,6 @@ extern "C" __attribute__((visibility("default"))) int module_start(long argc, co
             flog("/data/ps5-fg/logs/ps5-worker.txt", "refresh: no game handle in m2inj's struct -> 1 generated per real, 30 fps\n");
 #endif
     }
-#if G6_FSR4_F4
-    f4_defer(device, allocator, qf); /* FSR4 (fsr4/fsr4_f4.inc): built on the worker when first picked */
-#endif
     /* (b3) the frame worker: an 8 MiB stack, the pthread_attr_setstack + pthread_create pattern proven
      * at markers 81-83. It idles until the hook publishes a frame.
      * 13.00 (runs fg60-run2/run3): the stack used to be malloc'd, and there it came back NULL - heap.cpp's
@@ -2362,6 +2359,9 @@ extern "C" __attribute__((visibility("default"))) int module_start(long argc, co
                  a_size >> 20, a_allocs - g_arena_allocs_lsfg, a_peak >> 10, a_live >> 10, a_used >> 10,
                  a_full - g_arena_full_lsfg, (a_miss_bytes - g_arena_full_bytes_lsfg) >> 10, a_miss_max);
         }
+#endif
+#if G6_FSR4_F4
+    f4_defer(device, allocator, qf); /* FSR4 (fsr4/fsr4_f4.inc): after mvfg_init so reservation sees real free memory */
 #endif
 #ifdef G6_HAS_MENU
         menu_alloc_vma(allocator); /* the in-game menu's canvas + pictures (menu.inc), from the driver's pool */
