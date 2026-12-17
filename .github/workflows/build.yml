@@ -1,0 +1,47 @@
+name: Build PS5-MVFG (TEST 5U + FSR4 + Persistent Graphics Tab)
+
+on:
+  push:
+    branches: ["test5u-fsr4", "main"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install LLVM 18 and tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 lld-18 llvm-18 zlib1g-dev unzip curl
+
+      - name: Clone PS5SX2 and prepare toolchain
+        run: |
+          export PATH=/usr/lib/llvm-18/bin:$PATH
+          git clone --depth 1 https://github.com/Swordpdf/PS5SX2 toolchain/PS5SX2
+          bash toolchain/setup.sh
+
+      - name: Build module (TEST 5U + FSR4-SOLIZ LITE + FSR4)
+        run: |
+          export PATH=/usr/lib/llvm-18/bin:$PATH
+          . toolchain/env.sh
+          export G6_MULTIGEN=1 G6_INLINE=1 G6_MVFG=1 G6_FSR4_F4=1
+          bash native/m3b3/setup.sh
+          bash native/m3b3/build-lsfg.sh > toolchain/module-build.log 2>&1 || { tail -60 toolchain/module-build.log; exit 1; }
+          cp /tmp/g6mod/lsfg/mod-native.elf native/m3b3/vk.bin
+          (cd native/m3b3 && "$LLD" -m elf_x86_64 -r -b binary -o vk_blob.o vk.bin)
+          ls -lh native/m3b3/vk.bin
+
+      - name: Build payload (ps5-fg-tester.elf)
+        run: |
+          export PATH=/usr/lib/llvm-18/bin:$PATH
+          VARIANT=120 TESTER=1 bash native/one/build.sh
+          ls -lh native/one/ps5-fg-tester.elf
+
+      - name: Upload ELF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ps5-mvfg-test5u-fsr4-tester
+          path: native/one/ps5-fg-tester.elf
