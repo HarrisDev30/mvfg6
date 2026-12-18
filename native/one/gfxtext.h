@@ -13,145 +13,145 @@ static const struct gx_text {
     {0xe195934bu, "Advanced Graphics"}, /* the section of the advanced graphics rows (their struct's, getter 0x8b191f0) */
     {0x9a46cdb1u, "Graphics"}, /* the section of the fwGraphicsSettings rows */
     {0xff7f05deu, "Adapter"}, /* Video.AdapterIndex */
-    {0xd56256b3u, "PC GPU selector. Does nothing on PS5 - leave alone."}, /* its note */
+    {0xd56256b3u, "PC GPU selector. No effect on PS5."}, /* its note */
     {0x51b058b3u, "Output"}, /* Video.OutputIndex */
-    {0x18ec72d6u, "PC display selector. Does nothing on PS5 - leave alone."}, /* its note */
+    {0x18ec72d6u, "PC display selector. No effect on PS5."}, /* its note */
     {0x43998925u, "Triple Buffered"}, /* Video.TripleBuffered */
-    {0xd06f3e3cu, "Extra VSync buffer. Low load - leave default (payload paces FPS)."}, /* its note */
+    {0xd06f3e3cu, "Extra VSync buffer. Leave default."}, /* its note */
     {0xfb0e70c2u, "VSync"}, /* Video.VSync */
-    {0x690e11f7u, "VSync mode (0-2). Low load - leave default (payload paces FPS)."}, /* its note */
+    {0x690e11f7u, "VSync mode (0-2). Leave default."}, /* its note */
     {0x6896de76u, "Ambient Lighting Quality"}, /* Graphics.AmbientLightingQuality (+0xc58) */
-    {0x0651dd7eu, "Soft sky/bounce light in shade & rooms. Med GPU - Low/Med saves heat."}, /* its note */
+    {0x0651dd7eu, "Shade bounce light. Med GPU - Low/Med."}, /* its note */
     {0x19c1ad65u, "Anisotropic Filtering"}, /* Graphics.AnisotropicFiltering (+0xc5c) */
-    {0xbc823ad0u, "Road & sidewalk sharpness at angles. Very low GPU - keep High (8x/16x)."}, /* its note */
+    {0xbc823ad0u, "Road sharpness. Low GPU - keep High."}, /* its note */
     {0x1861e5a6u, "Desired FPS"}, /* Graphics.DesiredFPS (+0xc60) */
-    {0xd9331a9fu, "Target FPS cap. DO NOT TOUCH - controlled by MVFG/LSFG payload."}, /* its note */
+    {0xd9331a9fu, "FPS cap. DO NOT TOUCH (payload sets)."}, /* its note */
     {0x89163eb1u, "Sun Shadow Quality"}, /* Graphics.DirectionalShadowQuality (+0xc64) */
-    {0x713dc7ebu, "Sunlight shadows (buildings, cars, palms). High GPU - Low/Med cools PS5."}, /* its note */
+    {0x713dc7ebu, "Sun shadows. High GPU - Low/Med cools."}, /* its note */
     {0x0b25dfcfu, "FSR Quality"}, /* Graphics.FsrQuality (+0xc68) */
-    {0xda15102au, "Game built-in FSR preset. DO NOT TOUCH - payload overrides upscaling."}, /* its note */
+    {0xda15102au, "Game FSR. DO NOT TOUCH (payload sets)."}, /* its note */
     {0x588b587fu, "Global Illumination Quality"}, /* Graphics.GlobalIlluminationQuality (+0xc6c) */
-    {0x1c34418eu, "Bounced sun/neon light in streets & rooms. Very High GPU - set Low/Med."}, /* its note */
+    {0x1c34418eu, "Global bounce light. VeryHigh GPU - Low."}, /* its note */
     {0x727fc65cu, "Graphics Quality Preset"}, /* Graphics.GraphicsQualityPreset (+0xc70) */
-    {0x07baef5du, "Master preset (resets custom tweaks). DO NOT TOUCH."}, /* its note */
+    {0x07baef5du, "Master preset. DO NOT TOUCH (resets)."}, /* its note */
     {0x3e8c994eu, "Hair Quality"}, /* Graphics.HairQuality (+0xc74) */
-    {0x5c7bb3e9u, "Character hair strand density. Med GPU - Low/Med saves heat."}, /* its note */
+    {0x5c7bb3e9u, "Character hair detail. Med GPU - Low/Med."}, /* its note */
     {0x3fd45547u, "Lighting Quality"}, /* Graphics.LightingQuality (+0xc78) */
-    {0x4c716b1du, "Streetlamps, headlights & neon lighting. High GPU - keep Med for night."}, /* its note */
+    {0x4c716b1du, "Street/neon lights. High GPU - keep Med."}, /* its note */
     {0x82cba269u, "Local Shadow Quality"}, /* Graphics.LocalShadowQuality (+0xc7c) */
-    {0x2fe9195eu, "Shadows from headlights, street & room lamps. High GPU - Low cools PS5."}, /* its note */
+    {0x2fe9195eu, "Headlight/lamp shadows. High GPU - Low."}, /* its note */
     {0xb96bda6du, "Mirror Quality"}, /* Graphics.MirrorQuality (+0xc80) */
-    {0x104ac344u, "Car & indoor mirror reflections. Med GPU - set Low (hardly noticed)."}, /* its note */
+    {0x104ac344u, "Car/room mirrors. Med GPU - set Low."}, /* its note */
     {0x544b440fu, "Particle Quality"}, /* Graphics.ParticleQuality (+0xc84) */
-    {0x965f44b5u, "Smoke, burnouts, explosions & water spray. Med-High GPU - Low/Med."}, /* its note */
+    {0x965f44b5u, "Smoke/explosions. Med-High GPU - Low/Med."}, /* its note */
     {0xcd676af6u, "Reflection Quality"}, /* Graphics.ReflectionQuality (+0xc88) */
-    {0xe8f5471eu, "Reflections on car paint, wet roads & glass. Very High GPU - Low/Med."}, /* its note */
+    {0xe8f5471eu, "Car/road reflections. VeryHigh GPU - Low."}, /* its note */
     {0xfa0f3db5u, "Subsurface Scatter Quality"}, /* Graphics.SubsurfaceScatterQuality (+0xc8c) */
-    {0x4e4c6a04u, "Soft light through skin, ears & leaves. Low-Med GPU - set Low."}, /* its note */
+    {0x4e4c6a04u, "Skin/leaf glow. Low-Med GPU - set Low."}, /* its note */
     {0x949a6d1eu, "TAA Quality"}, /* Graphics.Taa (+0xc90) */
-    {0x9016bdb5u, "Temporal AA. DO NOT TOUCH - FSR4 needs game TAA/motion data intact."}, /* its note */
+    {0x9016bdb5u, "Game TAA. DO NOT TOUCH (FSR4 needs it)."}, /* its note */
     {0x0f986bb4u, "Tessellation Quality"}, /* Graphics.Tessellation (+0xc94) */
-    {0x9e79b35cu, "Extra 3D bump geometry on roads/ground. Med GPU - Low/Off saves heat."}, /* its note */
+    {0x9e79b35cu, "3D road/ground bumps. Med GPU - Low/Off."}, /* its note */
     {0x78f76accu, "Texture Quality"}, /* Graphics.TextureQuality (+0xc98) */
-    {0xf3ad0f6fu, "World texture sharpness. No PS5 reader (no effect) - leave alone."}, /* its note */
+    {0xf3ad0f6fu, "Textures. No PS5 reader - leave alone."}, /* its note */
     {0x893e9ed3u, "Volumetrics Quality"}, /* Graphics.VolumetricsQuality (+0xc9c) */
-    {0x3591e44eu, "Fog, sunbeams & humid Vice City haze. Very High GPU - Low cools PS5 fast."}, /* its note */
+    {0x3591e44eu, "Fog & haze. VeryHigh GPU - Low cools!"}, /* its note */
     {0xc43d3b9fu, "Water Quality"}, /* Graphics.WaterQuality (+0xca0) */
-    {0x0026e7f8u, "Ocean, canal & pool shader detail. High GPU - Low/Med cools beach areas."}, /* its note */
+    {0x0026e7f8u, "Ocean/pool shaders. High GPU - Low/Med."}, /* its note */
     {0xd1ccb6deu, "Async Compute"}, /* AdvancedGraphics.AsyncComputeEnabled (+0xcb4) */
-    {0x133ddf31u, "Parallel GPU compute shaders. Helps FPS - keep On (1)."}, /* its note */
+    {0x133ddf31u, "Parallel GPU compute. Keep On (1)."}, /* its note */
     {0x21ea1218u, "Alpha Transmission"}, /* AdvancedGraphics.AlphaTransmission (+0xcb8) */
     {0x328dc9f4u, "BVH Quality"}, /* AdvancedGraphics.BvhQuality (+0xcbc) */
-    {0xcb87dff1u, "Ray-tracing geometry detail. High CPU+GPU - set 0/Low to cool PS5."}, /* its note */
+    {0xcb87dff1u, "RT geometry. High CPU+GPU - set 0/Low."}, /* its note */
     {0x29cb2e71u, "Damage Models"}, /* AdvancedGraphics.DamageModelsEnabled (+0xcc0) */
-    {0xa16c8c72u, "Car denting & crash deformation. Low-Med CPU - keep On (1)."}, /* its note */
+    {0xa16c8c72u, "Car crash denting. Low CPU - keep On."}, /* its note */
     {0xc527c1e7u, "Decal Quality"}, /* AdvancedGraphics.DecalQuality (+0xcc4) */
-    {0xdbb50da8u, "Bullet holes, tire marks & blood. Low load - Low/Med."}, /* its note */
+    {0xdbb50da8u, "Bullet holes/skid marks. Low - Low/Med."}, /* its note */
     {0x32acbb73u, "Deep Surface Quality"}, /* AdvancedGraphics.DeepsurfaceQuality (+0xccc) */
-    {0x0406ae28u, "Mud/sand tire tracks & footprints. Low-Med GPU - Low/Med."}, /* its note */
+    {0x0406ae28u, "Mud/sand tracks. Low-Med GPU - Low/Med."}, /* its note */
     {0x053f8e3bu, "Sun Screen Space Shadow Quality"}, /* AdvancedGraphics.DirectionalScreenSpaceShadowQuality (+0xcd0) */
-    {0x64b67320u, "Fine contact shadows on curbs & props. Med GPU - set 0/Low."}, /* its note */
+    {0x64b67320u, "Small curb shadows. Med GPU - 0/Low."}, /* its note */
     {0x1e97cf85u, "FSR Sharpen"}, /* AdvancedGraphics.FsrSharpen (+0xcd4) */
-    {0xf45efb84u, "Game FSR sharpen slider. DO NOT TOUCH - FSR4 handles sharpening."}, /* its note */
+    {0xf45efb84u, "Game FSR sharpen. DO NOT TOUCH."}, /* its note */
     {0x79fb2767u, "Fur Display Quality"}, /* AdvancedGraphics.FurDisplayQuality (+0xcd8) */
-    {0xbed60833u, "Animal & clothing fur detail. Low-Med GPU - set 0/Low."}, /* its note */
+    {0xbed60833u, "Animal/cloth fur. Low-Med GPU - 0/Low."}, /* its note */
     {0x2aa5addau, "Grass LOD"}, /* AdvancedGraphics.GrassLod (+0xcdc) */
-    {0xee794b6cu, "Grass density & distance (1.0 def). High GPU - 0.5-0.75 cools swamps."}, /* its note */
+    {0xee794b6cu, "Grass distance. High GPU - 0.5-0.75."}, /* its note */
     {0xf77d32f9u, "Hair GPU Memory Budget"}, /* AdvancedGraphics.HairGpuMemoryBudget (+0xce0) */
-    {0x75f80ed6u, "Hair VRAM budget. No PS5 reader (no effect) - leave alone."}, /* its note */
+    {0x75f80ed6u, "Hair VRAM. No PS5 reader - leave alone."}, /* its note */
     {0x8df88222u, "Hair Simulation Quality"}, /* AdvancedGraphics.HairSimulationQuality (+0xce4) */
-    {0x4cad0abeu, "Hair wind/car physics. Med CPU - set 0/Low (also helps LSFG hair)."}, /* its note */
+    {0x4cad0abeu, "Hair physics. Med CPU - 0/Low (LSFG)."}, /* its note */
     {0xb95fc799u, "LOD Scale"}, /* AdvancedGraphics.LodScale (+0xce8) */
-    {0x3a79f82au, "Building/prop detail distance (1.0 def). High CPU+GPU - 0.8-0.9 saves heat."}, /* its note */
+    {0x3a79f82au, "Object draw dist. High CPU+GPU - 0.85."}, /* its note */
     {0x19c192b9u, "Texture Streaming Quality"}, /* AdvancedGraphics.TextureStreamingQuality (+0xd28): no title label of its own, ours (GX_TITLE) */
     {0xb86db37bu, "Lens Flares Res Div Exponent"}, /* AdvancedGraphics.LensFlaresScreenResDivExponent (+0xd2c): no title label of its own, ours (GX_TITLE) */
     {0xd6ce6581u, "Motion Blur"}, /* AdvancedGraphics.MotionBlur (+0xd30) */
-    {0xbe0d49f4u, "Fast driving camera blur. Low GPU - set Off (0) for cleaner FSR4/LSFG."}, /* its note */
+    {0xbe0d49f4u, "Driving blur. Off (0) for clean FSR4."}, /* its note */
     {0x4d021b51u, "Particle Lighting Quality"}, /* AdvancedGraphics.ParticleLightingQuality (+0xd3c) */
-    {0x17ff61dfu, "Explosions/sparks lighting nearby smoke. Med GPU - set Low."}, /* its note */
+    {0x17ff61dfu, "Explosion smoke light. Med GPU - Low."}, /* its note */
     {0x251cce6eu, "Ped Max Texture Quality"}, /* AdvancedGraphics.PedMaxTextureQuality (+0xd40): no title label of its own, ours (GX_TITLE) */
     {0x3bd708b9u, "Ped Prop Max Texture Quality"}, /* AdvancedGraphics.PedPropMaxTextureQuality (+0xd44): no title label of its own, ours (GX_TITLE) */
     {0x601b87d8u, "POM Quality"}, /* AdvancedGraphics.pOMQuality (+0xd48) */
-    {0x58c6a7b7u, "3D depth on brick walls & roads. Med GPU - 0/Low saves heat."}, /* its note */
+    {0x58c6a7b7u, "Brick/road 3D depth. Med GPU - 0/Low."}, /* its note */
     {0x1501c237u, "RT Sun Shadows"}, /* AdvancedGraphics.RtDirectionalShadows (+0xd4c) */
     {0x24e6fd43u, "RT Local Shadows"}, /* AdvancedGraphics.RtLocalShadows (+0xd50) */
     {0x7eb728ddu, "RT LOD Light Shadows"}, /* AdvancedGraphics.RtLODLightShadows (+0xd54) */
     {0x8ef0e277u, "RT Dynamic Shadows"}, /* AdvancedGraphics.RtDynamicShadows (+0xd55) */
     {0x0bf61c5cu, "Scaling Mode"}, /* AdvancedGraphics.ScalingMode (+0xd58) */
-    {0xc4631129u, "Game internal res scaler. DO NOT TOUCH - payload controls res."}, /* its note */
+    {0xc4631129u, "Game res scaler. DO NOT TOUCH."}, /* its note */
     {0x75c70485u, "Scattering Volume Quality"}, /* AdvancedGraphics.ScatteringVolumeQuality (+0xd5c) */
-    {0xd1968c6cu, "Distant atmospheric haze & sky scatter. High GPU - set Low."}, /* its note */
+    {0xd1968c6cu, "Sky/distant haze. High GPU - set Low."}, /* its note */
     {0xe0b5f504u, "Shadow Alpha Shadow Quality"}, /* AdvancedGraphics.ShadowAlphaShadowQuality (+0xd60) */
-    {0xaa793d00u, "Shadows from fences & leaves. Med GPU - set 0/Low."}, /* its note */
+    {0xaa793d00u, "Fence/leaf shadows. Med GPU - 0/Low."}, /* its note */
     {0xe79c3f8fu, "Shadow Alpha Tinted Shadows"}, /* AdvancedGraphics.ShadowAlphaTintedShadows (+0xd64) */
-    {0x9d5c3548u, "Colored shadows through tinted glass. Low-Med GPU - set Off (0)."}, /* its note */
+    {0x9d5c3548u, "Tinted glass shadows. Low GPU - Off."}, /* its note */
     {0x2282abf1u, "Shadow Grass Shadows"}, /* AdvancedGraphics.ShadowGrassShadows (+0xd68) */
-    {0xaf06fc15u, "Grass casting shadows on ground. High GPU - set 0/Low."}, /* its note */
+    {0xaf06fc15u, "Grass shadows. High GPU - set 0/Low."}, /* its note */
     {0xe0fd16f8u, "Shadow Long Shadows"}, /* AdvancedGraphics.ShadowLongShadows (+0xd6c) */
-    {0x29c39892u, "Extra-long sunrise/sunset shadows. Med GPU - set Off (0)."}, /* its note */
+    {0x29c39892u, "Long sunset shadows. Med GPU - Off."}, /* its note */
     {0x6834d987u, "Shadow Particle Shadows"}, /* AdvancedGraphics.ShadowParticleShadows (+0xd6d) */
-    {0x41f72f8cu, "Smoke & dust casting shadows. Med GPU - set Off (0)."}, /* its note */
+    {0x41f72f8cu, "Smoke/dust shadows. Med GPU - Off."}, /* its note */
     {0x73c258a0u, "Shadow Soft Shadows"}, /* AdvancedGraphics.ShadowSoftShadows (+0xd70) */
-    {0xb5203db4u, "Smooth/blurry shadow edges. Med GPU - set 0/Low."}, /* its note */
+    {0xb5203db4u, "Soft shadow edges. Med GPU - 0/Low."}, /* its note */
     {0xe24e577eu, "Sharpen"}, /* AdvancedGraphics.SharpenEnabled (+0xd74): no title label of its own, ours (GX_TITLE) */
     {0x9fc86f40u, "Sharpen Intensity"}, /* AdvancedGraphics.SharpenIntensity (+0xd78) */
-    {0xd8227d6bu, "Game sharpen strength. Set Off/0 if using FSR4 to avoid noise."}, /* its note */
+    {0xd8227d6bu, "Game sharpen. Off (0) if using FSR4."}, /* its note */
     {0x9c47ea42u, "Terrain Quality"}, /* AdvancedGraphics.TerrainQuality (+0xd80) */
-    {0x6abac474u, "Ground/beach/mud mesh detail. Med GPU - Low/Med."}, /* its note */
+    {0x6abac474u, "Ground/beach mesh. Med GPU - Low/Med."}, /* its note */
     {0x0a002f12u, "Terrain Shadow Quality"}, /* AdvancedGraphics.TerrainShadowQuality (+0xd84) */
-    {0xdb358169u, "Hills & buildings casting terrain shadows. Med GPU - set Low."}, /* its note */
+    {0xdb358169u, "Hill/terrain shadows. Med GPU - Low."}, /* its note */
     {0xba2b2657u, "Tree Quality"}, /* AdvancedGraphics.TreeQuality (+0xd8c) */
-    {0xffeb863eu, "Palm trees & foliage detail. Med-High GPU - set 0/Low."}, /* its note */
+    {0xffeb863eu, "Palm/tree detail. Med-High GPU - 0/Low."}, /* its note */
     {0xa1783cb0u, "Tree Tessellation"}, /* AdvancedGraphics.TreeTessellationEnabled (+0xd90) */
-    {0x24682e0bu, "Extra 3D geometry on tree trunks. Med GPU - set Off (0)."}, /* its note */
+    {0x24682e0bu, "3D tree trunks. Med GPU - Off (0)."}, /* its note */
     {0x479c9364u, "Vehicle LOD Bias"}, /* AdvancedGraphics.VehicleLodBias (+0xd98) */
-    {0x4cc0bc67u, "Distance before cars simplify. Med CPU+GPU - leave 0 or lower slightly."}, /* its note */
+    {0x4cc0bc67u, "Car LOD distance. Med CPU+GPU - keep 0."}, /* its note */
     {0xaadb87cfu, "Volumetrics Lighting Quality"}, /* AdvancedGraphics.VolumetricsLightingQuality (+0xda4) */
-    {0x06127053u, "Light shafts in fog & club lights. High GPU - set 0/Low."}, /* its note */
+    {0x06127053u, "Fog light shafts. High GPU - 0/Low."}, /* its note */
     {0x8a446cc3u, "Volumetrics Raymarch Quality"}, /* AdvancedGraphics.VolumetricsRaymarchQuality (+0xda8) */
-    {0xd68324f2u, "Volumetric fog/cloud precision. Very High GPU - Low saves big heat."}, /* its note */
+    {0xd68324f2u, "Fog raymarch. VeryHigh GPU - Low cools!"}, /* its note */
     {0xdaf15de8u, "Volumetrics Raymarch Res Unclamped"}, /* AdvancedGraphics.VolumetricsRaymarchResolutionUnclamped (+0xdac) */
-    {0x7be69fcfu, "Higher-res volumetric fog. High GPU - keep Off (0)."}, /* its note */
+    {0x7be69fcfu, "Unclamped fog res. High GPU - Off (0)."}, /* its note */
     {0x0bd3a384u, "Water Lighting Quality"}, /* AdvancedGraphics.WaterLightingQuality (+0xdb0) */
-    {0x70a9f115u, "Sun/moon glinting on water. Med GPU - Low/Med."}, /* its note */
+    {0x70a9f115u, "Water sun glint. Med GPU - Low/Med."}, /* its note */
     {0x447c567eu, "Water Reflection Res X"}, /* AdvancedGraphics.WaterReflectionResX (+0xdb4): no title label of its own, ours (GX_TITLE) */
     {0x72b232e9u, "Water Reflection Res Y"}, /* AdvancedGraphics.WaterReflectionResY (+0xdb8): no title label of its own, ours (GX_TITLE) */
     {0x5e402366u, "Water Reflection SSR"}, /* AdvancedGraphics.WaterReflectionSSR (+0xdbc) */
-    {0xd51762c0u, "Water screen-space reflections. No PS5 reader (no effect) - leave alone."}, /* its note */
+    {0xd51762c0u, "Water SSR. No PS5 reader - leave alone."}, /* its note */
     {0x24cb1f6cu, "Water Reflection Quality"}, /* AdvancedGraphics.WaterReflectionQuality (+0xdc0) */
-    {0x4d14a412u, "Detail reflected in ocean/canals. High GPU - set Low."}, /* its note */
+    {0x4d14a412u, "Water reflections. High GPU - set Low."}, /* its note */
     {0x3df56743u, "Water Refraction Quality"}, /* AdvancedGraphics.WaterRefractionQuality (+0xdc4) */
-    {0xcf769761u, "Underwater distortion from above. Med GPU - set Low."}, /* its note */
+    {0xcf769761u, "Underwater view. Med GPU - set Low."}, /* its note */
     {0xd5c4a187u, "Water Simulation Quality"}, /* AdvancedGraphics.WaterSimulationQuality (+0xdc8) */
-    {0xa7f09a54u, "Wave physics & boat wakes. Med-High CPU+GPU - set 1/Low."}, /* its note */
+    {0xa7f09a54u, "Wave/boat physics. Med-High - 1/Low."}, /* its note */
     {0x4b91c0f1u, "Water Surface Wave Sim Quality"}, /* AdvancedGraphics.WaterSurfaceWaveSimQuality (+0xdcc) */
-    {0x0e57fd01u, "Fine water surface ripples. Med GPU - set 1/Low."}, /* its note */
+    {0x0e57fd01u, "Water ripples. Med GPU - set 1/Low."}, /* its note */
     {0xca83aa05u, "Water Tessellation Quality"}, /* AdvancedGraphics.WaterTessellationQuality (+0xdd0) */
-    {0x8956da84u, "3D wave mesh geometry. High GPU - set 0/Low."}, /* its note */
+    {0x8956da84u, "3D wave mesh. High GPU - set 0/Low."}, /* its note */
     {0xac7dca88u, "World Height Shadow Quality"}, /* AdvancedGraphics.WorldHeightShadowQuality (+0xdd8) */
-    {0x7444526cu, "Large-scale city/terrain shadowing. Med GPU - set 0/Low."}, /* its note */
+    {0x7444526cu, "City height shadows. Med GPU - 0/Low."}, /* its note */
     {0x978155a1u, "Map MSAA"}, /* AdvancedGraphics.MapMSAA (+0xddc) */
-    {0x8d01bf56u, "Pause map/minimap anti-aliasing. Very low GPU - set Off (0)."}, /* its note */
+    {0x8d01bf56u, "Map AA. Very low GPU - set Off (0)."}, /* its note */
 };
 #define GX_NTEXT (sizeof(GX_TEXT) / sizeof(GX_TEXT[0]))
 /* the rows whose setting has no title label in the game's definitions: the member's data (its record - 0x18, what a

@@ -1073,6 +1073,7 @@ static bool menu_hz_wanted(void)
     const int m = g_ival[IT_MODE];
     return m == MODE_OTHER ? flag_on("patch-120hz") : m == MODE_40_120 || m == MODE_60_120;
 }
+static int g_gfx_preset_last = -1;
 /* the rows' values from the switches as they are (at launch, and each time the menu opens: menu_poll) */
 static void menu_read_values(void)
 {
@@ -1125,6 +1126,12 @@ static void menu_read_values(void)
     g_render_size = flag_on("render-720") ? 2 : flag_on("render-1080") ? 1 : 0; /* MD_RENDER_VALS */
     g_ival[IT_LODBIAS] = flag_on("lodbias-auto") ? 1 : 0; /* lod_bias.inc reads it live */
     g_ival[IT_GFXTAB] = flag_on("patch-gfxtab") ? 1 : 0; /* gfxtab.inc, next launch */
+    g_ival[IT_GFXPRESET] = flag_on("gfx-preset-cool") ? 1
+                         : flag_on("gfx-preset-bal")  ? 2
+                         : flag_on("gfx-preset-med")  ? 3
+                         : flag_on("gfx-preset-def")  ? 4
+                                                      : 0;
+    g_gfx_preset_last = g_ival[IT_GFXPRESET];
     int style = -1; /* the first menu-style-* switch on; none: MD_THEME_DEFAULT (REFINED) */
     for (int k = 0; k < MD_THEMES && style < 0; k++)
     {
@@ -1154,6 +1161,7 @@ static void menu_write_style(void)
         flag_set(n, style == k);
     }
 }
+static void gfxtab_apply_preset(int preset);
 /* the worker: the switches from the rows' values (a row showing OTHER / MIXED leaves its switches alone) */
 static void menu_write_switches(void)
 {
@@ -1246,6 +1254,11 @@ static void menu_write_switches(void)
     menu_render_write(); /* live: upscale_live.inc asks for the game's reset */
     flag_set("lodbias-auto", g_ival[IT_LODBIAS] == 1); /* live: lod_bias.inc */
     flag_set("patch-gfxtab", g_ival[IT_GFXTAB] == 1); /* gfxtab.inc: next launch */
+    flag_set("gfx-preset-cool", g_ival[IT_GFXPRESET] == 1);
+    flag_set("gfx-preset-bal", g_ival[IT_GFXPRESET] == 2);
+    flag_set("gfx-preset-med", g_ival[IT_GFXPRESET] == 3);
+    flag_set("gfx-preset-def", g_ival[IT_GFXPRESET] == 4);
+    gfxtab_apply_preset(g_ival[IT_GFXPRESET]);
     /* the players' own XML patches (page 3): applied at the next launch (native/one/user_patches.inc) */
     for (int k = 0; k < g_mx_n; k++)
         if (g_mx[k].usable)
@@ -1266,6 +1279,129 @@ static bool gfxtab_readable(uint64_t addr, size_t len)
     if (sceKernelQueryMemoryProtection((void *)(uintptr_t)addr, &s, &e, &prot) != 0)
         return false;
     return (prot & 1u) != 0 && (uintptr_t)s <= addr && addr + len <= (uintptr_t)e;
+}
+static bool gfxtab_writable(uint64_t addr, size_t len)
+{
+    if (!sceKernelQueryMemoryProtection || addr < 0x10000ull || !len)
+        return false;
+    void *s = nullptr, *e = nullptr;
+    uint32_t prot = 0;
+    if (sceKernelQueryMemoryProtection((void *)(uintptr_t)addr, &s, &e, &prot) != 0)
+        return false;
+    return (prot & 3u) == 3u && (uintptr_t)s <= addr && addr + len <= (uintptr_t)e;
+}
+/* Live graphics preset values for IT_GFXPRESET (1=COOL, 2=BALANCED, 3=MEDIUM, 4=DEFAULT) */
+static bool gfxtab_preset_val(const char *name, int preset, uint32_t orig, uint32_t *out_v)
+{
+    if (!name || preset <= 0 || preset > 4)
+        return false;
+    if (preset == 4) { *out_v = orig; return true; }
+    /* Never touch payload-controlled or no-reader (tier B) settings */
+    if (!strcmp(name, "Taa") || !strcmp(name, "FsrQuality") || !strcmp(name, "FsrSharpen") ||
+        !strcmp(name, "DesiredFPS") || !strcmp(name, "ScalingMode") || !strcmp(name, "GraphicsQualityPreset") ||
+        !strcmp(name, "TextureQuality") || !strcmp(name, "HairGpuMemoryBudget") ||
+        !strcmp(name, "PedMaxTextureQuality") || !strcmp(name, "WaterReflectionSSR") ||
+        !strcmp(name, "DecorationResolutionShift"))
+        return false;
+    /* COOL (1), BALANCED (2), MEDIUM (3) */
+    struct { const char *n; uint32_t p1, p2, p3; } static const k_map[] = {
+        {"DirectionalShadowQuality", 0, 0, 1},
+        {"LocalShadowQuality", 0, 0, 1},
+        {"ShadowSoftShadows", 0, 0, 1},
+        {"ShadowAlphaShadowQuality", 0, 0, 1},
+        {"ShadowGrassShadows", 0, 0, 1},
+        {"ShadowLongShadows", 0, 0, 0},
+        {"ShadowAlphaTintedShadows", 0, 0, 0},
+        {"DirectionalScreenSpaceShadowQuality", 0, 0, 0},
+        {"WorldHeightShadowQuality", 0, 0, 0},
+        {"TerrainShadowQuality", 0, 0, 1},
+        {"GlobalIlluminationQuality", 0, 0, 1},
+        {"LightingQuality", 0, 1, 1},
+        {"AmbientLightingQuality", 0, 0, 1},
+        {"ReflectionQuality", 0, 0, 1},
+        {"MirrorQuality", 0, 0, 1},
+        {"SubsurfaceScatterQuality", 0, 0, 1},
+        {"Tessellation", 0, 0, 1},
+        {"TreeQuality", 0, 0, 1},
+        {"TreeTessellationEnabled", 0, 0, 0},
+        {"ImposterQuality", 0, 0, 1},
+        {"HairQuality", 0, 0, 1},
+        {"HairSimulationQuality", 0, 0, 0},
+        {"FurDisplayQuality", 0, 0, 1},
+        {"ParticleQuality", 0, 1, 1},
+        {"ParticleLightingQuality", 0, 0, 1},
+        {"AlphaTransmission", 0, 0, 1},
+        {"DecalQuality", 0, 1, 1},
+        {"DeepsurfaceQuality", 0, 1, 1},
+        {"pOMQuality", 0, 0, 1},
+        {"TerrainQuality", 0, 1, 1},
+        {"VolumetricsQuality", 0, 0, 1},
+        {"ScatteringVolumeQuality", 0, 0, 1},
+        {"VolumetricsLightingQuality", 0, 0, 1},
+        {"VolumetricsRaymarchQuality", 0, 0, 1},
+        {"VolumetricsRaymarchResolutionUnclamped", 0, 0, 0},
+        {"WaterQuality", 0, 1, 1},
+        {"WaterLightingQuality", 0, 1, 1},
+        {"WaterReflectionQuality", 0, 0, 1},
+        {"WaterRefractionQuality", 0, 0, 1},
+        {"WaterSimulationQuality", 0, 1, 1},
+        {"WaterSurfaceWaveSimQuality", 0, 1, 1},
+        {"WaterTessellationQuality", 0, 0, 0},
+        {"WaterReflectionResX", 512, 512, 512},
+        {"WaterReflectionResY", 256, 256, 256},
+        {"BvhQuality", 0, 0, 0},
+        {"RtDirectionalShadows", 0, 0, 0},
+        {"RtLocalShadows", 0, 0, 0},
+        {"RtLODLightShadows", 0, 0, 0},
+        {"RtDynamicShadows", 0, 0, 0},
+        {"MotionBlur", 0, 0, 0},
+        {"SharpenEnabled", 0, 0, 0},
+        {"MapMSAA", 0, 0, 0},
+        {"AsyncComputeEnabled", 1, 1, 1},
+        {"DamageModelsEnabled", 1, 1, 1},
+        {"AnisotropicFiltering", 3, 4, 4},
+        {"GrassLod", 0x3f000000u /*0.5*/, 0x3f400000u /*0.75*/, 0x3f59999au /*0.85*/},
+        {"LodScale", 0x3f400000u /*0.75*/, 0x3f59999au /*0.85*/, 0x3f733333u /*0.95*/},
+    };
+    for (size_t i = 0; i < sizeof(k_map) / sizeof(k_map[0]); i++)
+        if (!strcmp(name, k_map[i].n))
+        {
+            *out_v = preset == 1 ? k_map[i].p1 : preset == 2 ? k_map[i].p2 : k_map[i].p3;
+            return true;
+        }
+    return false;
+}
+static void gfxtab_apply_preset(int preset)
+{
+    if (preset == g_gfx_preset_last)
+        return;
+    g_gfx_preset_last = preset;
+    if (preset <= 0 || preset > 4)
+        return;
+    if (!gfxtab_readable(GAME_BASE + SS_SLOT_MGR, 8))
+        return;
+    const uint64_t mgr = *(const volatile uint64_t *)(uintptr_t)(GAME_BASE + SS_SLOT_MGR);
+    if (!mgr || !gfxtab_writable(mgr + 0x808u + SS_OFF_LO, SS_OFF_HI + 1u - SS_OFF_LO))
+        return;
+    if (!gfxtab_readable(GAME_BASE + SS3_OLD, SS3_NROWS * 4u))
+        return;
+    int changed = 0;
+    for (int i = 0; i < SS3_NROWS; i++)
+    {
+        const struct ss_row *r = &k_ss_rows[i];
+        if (!r->gfx_off)
+            continue;
+        const uint32_t orig = *(const volatile uint32_t *)(uintptr_t)(GAME_BASE + SS3_OLD + 4u * r->bit);
+        uint32_t val = 0;
+        if (!gfxtab_preset_val(r->name, preset, orig, &val))
+            continue;
+        if (r->type == SS_T_BOOL)
+            *(volatile uint8_t *)(uintptr_t)(mgr + r->gfx_off) = (uint8_t)(val ? 1u : 0u);
+        else
+            *(volatile uint32_t *)(uintptr_t)(mgr + r->gfx_off) = val;
+        changed++;
+    }
+    flog("/data/ps5-fg/logs/ps5-worker.txt", "gfxtab: applied preset %d (%d settings updated)\n", preset, changed);
 }
 static void gfxtab_sync_poll(void)
 {

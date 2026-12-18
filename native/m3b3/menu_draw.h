@@ -90,6 +90,7 @@ enum
                   * the Pro's own (/data/ps5-fg/switches/patch-ps5-preset-off: native/one/patches.inc leaves "ps5-preset" out,
                   * or the same 22 places of "ps5-preset-taa"; next launch) */
     IT_GFXTAB,   /* upscaling: the game's hidden Graphics Settings tab (/data/ps5-fg/switches/patch-gfxtab, next launch) */
+    IT_GFXPRESET,/* upscaling: live graphics preset for the hidden Graphics Settings tab (menu.inc) */
     IT_COUNT
 };
 /* the rows' values (a row's last name, past the ones a press steps through, is shown only: switches set by hand that
@@ -290,6 +291,8 @@ static const md_item MD_IT[IT_COUNT] = {
     {"◈", "Graphics", 2, {"PS5", "PS5 PRO"}, ""}, /* help: MD_PROGFX_HELP (md_page_set) */
     {"▤", "Graphics menu", 2, {"OFF", "ON"},
      "Adds the game’s hidden Graphics Settings tab (MVFG) to\nSettings (next launch). Changes save across restarts."},
+    {"⚙", "Gfx preset", 5, {"CUSTOM", "COOL", "BALANCED", "MEDIUM", "DEFAULT"},
+     "Applies a live preset to hidden Graphics settings\n(COOL lowers heat most). Saves across restarts."},
 };
 /* the Graphics row (a Pro): [the value], with PSSR / with GAME TAA (V0.10 TEST 5I, owner: "we should also allow pro
  * graphics when on taa": the TAA patch without the PS5 preset's 22 places, native/one/patches.inc gp_pro_taa_skip) */
@@ -486,6 +489,7 @@ static void md_build_pages(const md_state &s)
         up[m++] = IT_RENDER, up[m++] = IT_LODBIAS; /* #195: texture detail, with the live render only */
     up[m++] = IT_ULKEEP;
     up[m++] = IT_GFXTAB;
+    up[m++] = IT_GFXPRESET;
     md_page_set(4, up, m, s);
 }
 /* the row an item is on (-1: not on that page now) */

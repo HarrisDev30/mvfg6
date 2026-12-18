@@ -140,7 +140,7 @@ static const uint8_t GX_SITE_ORIG[GX_SITE_LEN] = {0x55, 0x48, 0x89, 0xe5, 0x41, 
 #define GX_HI 0x9ecc000u
 #define GX_MARGIN 32u
 #define GX_ALIGN 0x40u
-#define GX_DATA_MAX 10240u
+#define GX_DATA_MAX 8192u
 
 /* the title fallback: its two sites, and our instructions for them */
 #define GQ_SITES 2
